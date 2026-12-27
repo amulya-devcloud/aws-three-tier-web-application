@@ -2,43 +2,45 @@ AWS Three-Tier Web Application
 
 A hands-on AWS cloud project demonstrating the deployment of a three-tier web application using Amazon EC2, Amazon RDS for MySQL, Nginx, Python Flask, and AWS networking services.
 
-Project Overview
+1. Project Overview
 
-This project implements a three-tier architecture:
+This project demonstrates a three-tier web application architecture:
 
-* Web Tier: Nginx serves the frontend dashboard and acts as a reverse proxy.
+* Web Tier: Nginx serves the frontend dashboard and works as a reverse proxy.
 * Application Tier: Python Flask handles application logic and API requests.
 * Database Tier: Amazon RDS for MySQL stores application data.
 
 The infrastructure is deployed inside a custom Amazon VPC with configured subnets, route tables, and security groups.
 
-Architecture Diagram
+2. Architecture Diagram
 
-Application flow:
+Application Flow
 
 1. Users access the application through a web browser.
 2. Nginx receives HTTP requests on port 80.
 3. Nginx forwards application requests to Flask on port 5000.
 4. Flask communicates with Amazon RDS MySQL on port 3306.
 
-AWS Infrastructure
+3. AWS Infrastructure
 
-Component	Configuration
-Cloud Provider	Amazon Web Services
-Region	Asia Pacific (Sydney) – ap-southeast-2
-VPC CIDR	10.1.0.0/16
-Web Server	Amazon EC2 – Amazon Linux 2023
-Application Server	Amazon EC2 – Amazon Linux 2023
-Web Server Private IP	10.1.1.156
-Application Server Private IP	10.1.6.155
-Web Server	Nginx
-Backend	Python Flask
-Database	Amazon RDS for MySQL
-HTTP Port	80
-Application Port	5000
-MySQL Port	3306
+* Cloud Provider: Amazon Web Services (AWS)
+* Region: Asia Pacific (Sydney) – ap-southeast-2
+* VPC CIDR: 10.1.0.0/16
+* Web Server: Amazon EC2 – Amazon Linux 2023
+* Application Server: Amazon EC2 – Amazon Linux 2023
+* Web Server Private IP: 10.1.1.156
+* Application Server Private IP: 10.1.6.155
+* Web Server Software: Nginx
+* Backend Framework: Python Flask
+* Database: Amazon RDS for MySQL
 
-Technologies Used
+Network Ports
+
+* HTTP: 80
+* Flask Application: 5000
+* MySQL: 3306
+
+4. Technologies Used
 
 * AWS VPC
 * Amazon EC2
@@ -50,12 +52,14 @@ Technologies Used
 * Nginx
 * Python
 * Flask
-* HTML, CSS and JavaScript
+* HTML
+* CSS
+* JavaScript
 * systemd
 
-Implementation Details
+5. Implementation Details
 
-1. VPC and Networking
+5.1 VPC and Networking
 
 * Created a custom VPC with CIDR 10.1.0.0/16.
 * Configured public and private subnets.
@@ -63,14 +67,14 @@ Implementation Details
 * Configured route tables and subnet associations.
 * Implemented network access control using security groups.
 
-2. Web Tier
+5.2 Web Tier
 
 * Launched an EC2 instance using Amazon Linux 2023.
 * Installed and configured Nginx.
 * Hosted the frontend dashboard.
 * Configured Nginx as a reverse proxy to the Flask backend.
 
-3. Application Tier
+5.3 Application Tier
 
 * Launched a separate EC2 instance.
 * Installed Python and configured the Flask application.
@@ -78,14 +82,14 @@ Implementation Details
 * Configured the Flask application as a systemd service.
 * Verified automatic service recovery after a process failure.
 
-4. Database Tier
+5.4 Database Tier
 
 * Created an Amazon RDS MySQL database.
 * Configured the database in private database subnets.
 * Disabled public accessibility.
 * Configured database access through the application server security group.
 
-Application Features
+6. Application Features
 
 * Web-based application dashboard.
 * Flask backend API integration.
@@ -96,15 +100,27 @@ Application Features
 * Application health-check endpoint.
 * systemd service management.
 
-API Endpoints
+7. API Endpoints
 
-Method	Endpoint	Description
-GET	/	Application dashboard
-GET	/health	Application health check
-GET	/users	Retrieve user records
-POST	/users	Register a user
+The Flask backend provides the following endpoints:
 
-Security Implementation
+GET /
+
+Purpose: Application dashboard.
+
+GET /health
+
+Purpose: Application health check.
+
+GET /users
+
+Purpose: Retrieve user records.
+
+POST /users
+
+Purpose: Register a user.
+
+8. Security Implementation
 
 * Restricted SSH access to the administrator’s IP address.
 * Allowed HTTP traffic on port 80.
@@ -113,37 +129,37 @@ Security Implementation
 * Configured RDS without public accessibility.
 * Stored database configuration separately from application source code.
 
-Project Screenshots
+9. Project Screenshots
 
-1. Application Dashboard
+9.1 Application Dashboard
 
 Open Application Dashboard Screenshot
 
-2. VPC Configuration
+9.2 VPC Configuration
 
 Open VPC Configuration Screenshot
 
-3. EC2 Instances
+9.3 EC2 Instances
 
 Open EC2 Instances Screenshot
 
-4. RDS Database
+9.4 RDS Database
 
 Open RDS Database Screenshot
 
-5. Web Server Security Group
+9.5 Web Server Security Group
 
 Open Web Security Group Screenshot
 
-6. Application Server Security Group
+9.6 Application Server Security Group
 
 Open Application Security Group Screenshot
 
-7. Application Health Check
+9.7 Application Health Check
 
 Open Application Health Check Screenshot
 
-Testing and Validation
+10. Testing and Validation
 
 The following tests were performed:
 
@@ -155,37 +171,32 @@ The following tests were performed:
 * Verified the application health-check endpoint.
 * Checked systemd service status and automatic recovery.
 
-Repository Structure
+11. Repository Structure
 
-aws-three-tier-web-application/
-│
-├── backend/
-│   └── app.py
-│
-├── frontend/
-│   └── index.html
-│
-├── diagrams/
-│   ├── architecture.mmd
-│   └── architecture.svg
-│
-├── docs/
-│   ├── deployment-and-configuration.md
-│   ├── testing-and-validation.md
-│   └── resume-project-entry.md
-│
-├── screenshots/
-│   ├── application-dashboard.png
-│   ├── vpc-configuration.png
-│   ├── ec2-instances.png
-│   ├── rds-database.png
-│   ├── web-security-group.png
-│   ├── app-security-group.png
-│   └── application-health-check.png
-│
-└── README.md
+The repository is organized into the following folders and files:
 
-Future Improvements
+* backend/ — Contains the Flask application.
+    * app.py — Backend application source code.
+* frontend/ — Contains the frontend application.
+    * index.html — Web dashboard.
+* diagrams/ — Contains architecture documentation.
+    * architecture.mmd — Mermaid diagram source.
+    * architecture.svg — Exported architecture diagram.
+* docs/ — Contains project documentation.
+    * deployment-and-configuration.md
+    * testing-and-validation.md
+    * resume-project-entry.md
+* screenshots/ — Contains AWS configuration and application screenshots.
+    * application-dashboard.png
+    * vpc-configuration.png
+    * ec2-instances.png
+    * rds-database.png
+    * web-security-group.png
+    * app-security-group.png
+    * application-health-check.png
+* README.md — Main project documentation.
+
+12. Future Improvements
 
 * Move the application server into a private subnet.
 * Configure an Application Load Balancer.
@@ -194,7 +205,7 @@ Future Improvements
 * Implement monitoring and logging using Amazon CloudWatch.
 * Improve availability through multi-AZ deployment.
 
-Key Learning Outcomes
+13. Key Learning Outcomes
 
 * AWS VPC and subnet configuration.
 * EC2 provisioning and Linux administration.
@@ -205,7 +216,7 @@ Key Learning Outcomes
 * Linux service management using systemd.
 * Troubleshooting connectivity between application tiers.
 
-Project Status
+14. Project Status
 
 Completed: Initial three-tier application deployment and testing.
 

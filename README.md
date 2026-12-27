@@ -1,202 +1,302 @@
-AWS Three-Tier Web Application
+☁️ AWS Three-Tier Web Application
 
-A hands-on AWS cloud project demonstrating the deployment of a three-tier web application using Amazon EC2, Amazon RDS for MySQL, Nginx, Python Flask, and AWS networking services.
+<p align="center">
+  <img src="https://img.shields.io/badge/AWS-Cloud%20Infrastructure-orange?style=for-the-badge&logo=amazonaws" />
+  <img src="https://img.shields.io/badge/EC2-Compute-orange?style=for-the-badge&logo=amazonec2" />
+  <img src="https://img.shields.io/badge/RDS-MySQL-blue?style=for-the-badge&logo=amazonrds" />
+  <img src="https://img.shields.io/badge/Python-Flask-blue?style=for-the-badge&logo=python" />
+  <img src="https://img.shields.io/badge/Nginx-Web%20Server-green?style=for-the-badge&logo=nginx" />
+</p>
+<p align="center">
+  <strong>Design • Deploy • Configure • Validate</strong>
+  <br/>
+  A hands-on cloud infrastructure project built on Amazon Web Services.
+</p>
 
-1. Project Overview
+⸻
 
-This project demonstrates a three-tier web application architecture:
+🌐 01 | Project Overview
 
-* Web Tier: Nginx serves the frontend dashboard and works as a reverse proxy.
-* Application Tier: Python Flask handles application logic and API requests.
-* Database Tier: Amazon RDS for MySQL stores application data.
+This project demonstrates the design, deployment, and configuration of a three-tier web application architecture using Amazon Web Services (AWS).
 
-The infrastructure is deployed inside a custom Amazon VPC with configured subnets, route tables, and security groups.
+The application separates the web, application, and database layers to demonstrate practical experience in cloud infrastructure provisioning, networking, application hosting, database connectivity, and security configuration.
 
-2. Architecture Diagram
+<p align="center">
+  <img src="https://img.shields.io/badge/Architecture-Three--Tier-6f42c1?style=flat-square" />
+  <img src="https://img.shields.io/badge/Platform-AWS-orange?style=flat-square" />
+  <img src="https://img.shields.io/badge/Status-Initial%20Deployment%20Complete-2ea44f?style=flat-square" />
+</p>
 
-Application Flow
+Architecture Layers
 
-1. Users access the application through a web browser.
-2. Nginx receives HTTP requests on port 80.
+Layer	Technology	Responsibility
+🌐 Web Tier	EC2, Nginx	Frontend hosting and reverse proxy
+⚙️ Application Tier	EC2, Python Flask	Backend processing and API handling
+🗄️ Database Tier	Amazon RDS, MySQL	Application data storage
+
+⸻
+
+🏗️ 02 | System Architecture
+
+<p align="center">
+  <img src="diagrams/architecture.svg" alt="AWS Three-Tier Architecture" width="850"/>
+</p>
+
+Request Flow
+
+1. User accesses the application through a web browser.
+2. Nginx receives incoming HTTP requests on port 80.
 3. Nginx forwards application requests to Flask on port 5000.
 4. Flask communicates with Amazon RDS MySQL on port 3306.
+5. The application processes the request and returns a response.
 
-3. AWS Infrastructure
+⸻
 
-* Cloud Provider: Amazon Web Services (AWS)
-* Region: Asia Pacific (Sydney) – ap-southeast-2
-* VPC CIDR: 10.1.0.0/16
-* Web Server: Amazon EC2 – Amazon Linux 2023
-* Application Server: Amazon EC2 – Amazon Linux 2023
-* Web Server Private IP: 10.1.1.156
-* Application Server Private IP: 10.1.6.155
-* Web Server Software: Nginx
-* Backend Framework: Python Flask
-* Database: Amazon RDS for MySQL
+☁️ 03 | AWS Infrastructure
 
-Network Ports
+Component	Configuration
+Cloud Provider	Amazon Web Services
+Region	Asia Pacific (Sydney)
+Region Code	ap-southeast-2
+VPC Name	Three-Tier-Project-VPC
+VPC CIDR	10.1.0.0/16
+Web EC2 Private IP	10.1.1.156
+Application EC2 Private IP	10.1.6.155
+Operating System	Amazon Linux 2023
+Database Service	Amazon RDS for MySQL
+Database Name	threetierdb
+Web Server	Nginx
+Backend Framework	Python Flask
 
-* HTTP: 80
-* Flask Application: 5000
-* MySQL: 3306
+Network Configuration
 
-4. Technologies Used
+Service	Port	Protocol
+HTTP	80	TCP
+SSH	22	TCP
+Flask	5000	TCP
+MySQL	3306	TCP
 
-* AWS VPC
-* Amazon EC2
-* Amazon RDS (MySQL)
-* Security Groups
-* Internet Gateway
-* Amazon Linux 2023
-* Linux
-* Nginx
-* Python
-* Flask
-* HTML
-* CSS
-* JavaScript
-* systemd
+⸻
 
-5. Implementation Details
+🛠️ 04 | Technology Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=aws,linux,python,flask,nginx,mysql,html,css,js&perline=9" alt="Technology stack icons"/>
+</p>
+
+Category	Technologies
+Cloud Platform	AWS
+Compute	Amazon EC2
+Networking	VPC, Subnets, Route Tables, Internet Gateway
+Database	Amazon RDS, MySQL
+Security	AWS Security Groups
+Operating System	Amazon Linux 2023
+Web Server	Nginx
+Backend	Python, Flask
+Frontend	HTML, CSS, JavaScript
+Administration	Linux, systemd
+
+⸻
+
+⚙️ 05 | Implementation and Configuration
 
 5.1 VPC and Networking
 
-* Created a custom VPC with CIDR 10.1.0.0/16.
+* Created a custom VPC with CIDR block 10.1.0.0/16.
 * Configured public and private subnets.
-* Attached an Internet Gateway.
+* Attached an Internet Gateway to the VPC.
 * Configured route tables and subnet associations.
-* Implemented network access control using security groups.
+* Configured security groups to control communication between application components.
 
-5.2 Web Tier
+5.2 Web Server Deployment
 
 * Launched an EC2 instance using Amazon Linux 2023.
 * Installed and configured Nginx.
 * Hosted the frontend dashboard.
 * Configured Nginx as a reverse proxy to the Flask backend.
 
-5.3 Application Tier
+5.3 Application Server Deployment
 
 * Launched a separate EC2 instance.
-* Installed Python and configured the Flask application.
-* Created API endpoints to handle application requests.
-* Configured the Flask application as a systemd service.
-* Verified automatic service recovery after a process failure.
+* Installed Python and configured Flask.
+* Implemented backend API endpoints.
+* Configured Flask as a systemd service.
+* Verified service recovery after terminating the application process.
 
-5.4 Database Tier
+5.4 Database Configuration
 
 * Created an Amazon RDS MySQL database.
-* Configured the database in private database subnets.
+* Configured a DB subnet group using private database subnets.
 * Disabled public accessibility.
 * Configured database access through the application server security group.
 
-6. Application Features
+⸻
 
-* Web-based application dashboard.
-* Flask backend API integration.
-* User registration functionality.
-* Email validation.
-* MySQL database connectivity.
-* Nginx reverse proxy.
-* Application health-check endpoint.
-* systemd service management.
+✨ 06 | Application Features
 
-7. API Endpoints
+Feature	Description
+Web Dashboard	Browser-based application interface
+Backend Integration	Flask API connectivity
+User Registration	User registration functionality
+Email Validation	Valid and invalid email input handling
+Database Integration	MySQL database connectivity
+Reverse Proxy	Nginx to Flask communication
+Health Check	Application health endpoint
+Service Management	systemd service configuration
 
-The Flask backend provides the following endpoints:
+⸻
 
-GET /
+🔗 07 | Backend API Endpoints
 
-Purpose: Application dashboard.
+HTTP Method	Endpoint	Description
+GET	/	Application dashboard
+GET	/health	Application health check
+GET	/users	Retrieve user records
+POST	/users	Register a user
 
-GET /health
+⸻
 
-Purpose: Application health check.
+🔐 08 | Security Configuration
 
-GET /users
+Security groups were configured to control communication between the infrastructure components.
 
-Purpose: Retrieve user records.
+Security Group	Allowed Traffic	Source
+Web Server SG	HTTP 80	0.0.0.0/0
+Web Server SG	SSH 22	Administrator IP
+Application Server SG	TCP 5000	Web Server SG
+Application Server SG	SSH 22	Administrator IP
+Database SG	MySQL 3306	Application Server SG
 
-POST /users
-
-Purpose: Register a user.
-
-8. Security Implementation
+Additional security measures
 
 * Restricted SSH access to the administrator’s IP address.
-* Allowed HTTP traffic on port 80.
-* Allowed application traffic on port 5000 from the Web Server Security Group.
-* Allowed MySQL traffic on port 3306 from the Application Server Security Group.
 * Configured RDS without public accessibility.
 * Stored database configuration separately from application source code.
+* Used security group references to control application and database communication.
 
-9. Project Screenshots
+⸻
 
-9.1 Application Dashboard
+📸 09 | Project Screenshots
 
-Open Application Dashboard Screenshot
+<p align="center">
+  <strong>Real implementation evidence from the AWS environment</strong>
+</p>
 
-9.2 VPC Configuration
+01. Application Dashboard
 
-Open VPC Configuration Screenshot
+<p align="center">
+  <img src="screenshots/application-dashboard.png" alt="Application Dashboard" width="850"/>
+  <br/>
+  <a href="screenshots/application-dashboard.png">↗ View Full Screenshot</a>
+</p>
 
-9.3 EC2 Instances
+02. VPC Configuration
 
-Open EC2 Instances Screenshot
+<p align="center">
+  <img src="screenshots/vpc-configuration.png" alt="VPC Configuration" width="850"/>
+  <br/>
+  <a href="screenshots/vpc-configuration.png">↗ View Full Screenshot</a>
+</p>
 
-9.4 RDS Database
+03. EC2 Instances
 
-Open RDS Database Screenshot
+<p align="center">
+  <img src="screenshots/ec2-instances.png" alt="EC2 Instances" width="850"/>
+  <br/>
+  <a href="screenshots/ec2-instances.png">↗ View Full Screenshot</a>
+</p>
 
-9.5 Web Server Security Group
+04. RDS Database
 
-Open Web Security Group Screenshot
+<p align="center">
+  <img src="screenshots/rds-database.png" alt="RDS Database" width="850"/>
+  <br/>
+  <a href="screenshots/rds-database.png">↗ View Full Screenshot</a>
+</p>
 
-9.6 Application Server Security Group
+05. Web Server Security Group
 
-Open Application Security Group Screenshot
+<p align="center">
+  <img src="screenshots/web-security-group.png" alt="Web Security Group" width="850"/>
+  <br/>
+  <a href="screenshots/web-security-group.png">↗ View Full Screenshot</a>
+</p>
 
-9.7 Application Health Check
+06. Application Server Security Group
 
-Open Application Health Check Screenshot
+<p align="center">
+  <img src="screenshots/app-security-group.png" alt="Application Security Group" width="850"/>
+  <br/>
+  <a href="screenshots/app-security-group.png">↗ View Full Screenshot</a>
+</p>
 
-10. Testing and Validation
+07. Application Health Check
 
-The following tests were performed:
+<p align="center">
+  <img src="screenshots/application-health-check.png" alt="Application Health Check" width="850"/>
+  <br/>
+  <a href="screenshots/application-health-check.png">↗ View Full Screenshot</a>
+</p>
 
-* Verified frontend dashboard accessibility.
+⸻
+
+🧪 10 | Testing and Validation
+
+The following validation activities were performed:
+
+* Verified frontend accessibility through a web browser.
 * Tested Nginx reverse proxy communication with Flask.
-* Tested application API endpoints.
-* Verified valid and invalid email input handling.
-* Tested database connectivity.
-* Verified the application health-check endpoint.
-* Checked systemd service status and automatic recovery.
+* Tested backend API endpoints.
+* Validated accepted and rejected email inputs.
+* Verified application database connectivity.
+* Tested the application health-check endpoint.
+* Checked systemd service status.
+* Verified automatic service recovery after a process failure.
 
-11. Repository Structure
+⸻
 
-The repository is organized into the following folders and files:
+📂 11 | Repository Structure
 
-* backend/ — Contains the Flask application.
-    * app.py — Backend application source code.
-* frontend/ — Contains the frontend application.
-    * index.html — Web dashboard.
-* diagrams/ — Contains architecture documentation.
-    * architecture.mmd — Mermaid diagram source.
-    * architecture.svg — Exported architecture diagram.
-* docs/ — Contains project documentation.
-    * deployment-and-configuration.md
-    * testing-and-validation.md
-    * resume-project-entry.md
-* screenshots/ — Contains AWS configuration and application screenshots.
-    * application-dashboard.png
-    * vpc-configuration.png
-    * ec2-instances.png
-    * rds-database.png
-    * web-security-group.png
-    * app-security-group.png
-    * application-health-check.png
-* README.md — Main project documentation.
+<details>
+<summary><strong>📁 Explore Project Files and Directories</strong></summary>
+<ul>
+  <li><strong>backend/</strong>
+    <ul><li>app.py — Flask backend application</li></ul>
+  </li>
+  <li><strong>frontend/</strong>
+    <ul><li>index.html — Frontend dashboard</li></ul>
+  </li>
+  <li><strong>diagrams/</strong>
+    <ul>
+      <li>architecture.mmd — Mermaid diagram source</li>
+      <li>architecture.svg — Exported architecture diagram</li>
+    </ul>
+  </li>
+  <li><strong>docs/</strong>
+    <ul>
+      <li>deployment-and-configuration.md</li>
+      <li>testing-and-validation.md</li>
+      <li>resume-project-entry.md</li>
+    </ul>
+  </li>
+  <li><strong>screenshots/</strong>
+    <ul>
+      <li>application-dashboard.png</li>
+      <li>vpc-configuration.png</li>
+      <li>ec2-instances.png</li>
+      <li>rds-database.png</li>
+      <li>web-security-group.png</li>
+      <li>app-security-group.png</li>
+      <li>application-health-check.png</li>
+    </ul>
+  </li>
+  <li><strong>README.md</strong> — Main project documentation</li>
+</ul>
+</details>
 
-12. Future Improvements
+⸻
+
+🚀 12 | Future Enhancements
 
 * Move the application server into a private subnet.
 * Configure an Application Load Balancer.
@@ -205,23 +305,42 @@ The repository is organized into the following folders and files:
 * Implement monitoring and logging using Amazon CloudWatch.
 * Improve availability through multi-AZ deployment.
 
-13. Key Learning Outcomes
+⸻
 
-* AWS VPC and subnet configuration.
-* EC2 provisioning and Linux administration.
+🎯 13 | Key Learning Outcomes
+
+* AWS cloud infrastructure provisioning.
+* VPC, subnet, and route table configuration.
+* EC2 deployment and Linux administration.
 * Security group configuration.
 * Nginx installation and reverse proxy configuration.
 * Python Flask application deployment.
 * Amazon RDS MySQL configuration.
+* Backend and database connectivity troubleshooting.
 * Linux service management using systemd.
-* Troubleshooting connectivity between application tiers.
-
-14. Project Status
-
-Completed: Initial three-tier application deployment and testing.
-
-Future Scope: Improved network isolation, load balancing, HTTPS, and monitoring.
 
 ⸻
 
-Author: Amulya S
+📌 Project Status
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Deployment-Completed-success?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Testing-Completed-success?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Enhancements-Planned-blue?style=for-the-badge"/>
+</p>
+
+Initial three-tier application deployment and testing completed.
+
+Future development will focus on improved network isolation, load balancing, HTTPS, and infrastructure monitoring.
+
+⸻
+
+👩‍💻 Author
+
+<p align="center">
+  <strong>Amulya S</strong>
+  <br/>
+  Cloud Computing | AWS | Linux | Python
+  <br/><br/>
+  <em>Building practical cloud infrastructure skills through hands-on projects.</em>
+</p>

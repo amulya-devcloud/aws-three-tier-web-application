@@ -160,7 +160,7 @@
 <p>The following screenshots document the AWS infrastructure and application deployment.</p>
 <h3>8.1 Application Dashboard</h3>
 <p align="center">
-  <img src="screenshots/application-dashboard.PNG" alt="Application Dashboard" width="800">
+  <img src="screenshots/application.PNG" alt="Application Dashboard" width="800">
 </p>
 <h3>8.2 VPC Configuration</h3>
 <p align="center">

@@ -11,8 +11,6 @@
   <em>A hands-on cloud infrastructure project demonstrating web hosting, backend communication, database integration, and AWS networking.</em>
 </p>
 
-⸻
-
 📌 01 | Project Overview
 
 This project demonstrates the implementation of a three-tier web application using Amazon Web Services (AWS).

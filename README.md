@@ -1,11 +1,8 @@
 ☁️ AWS Three-Tier Web Application
 
-<p align="center">
-  <strong>Cloud Infrastructure | Web Hosting | Backend Development | Database Integration</strong>
-</p>
-<p align="center">
-  AWS &nbsp;•&nbsp; EC2 &nbsp;•&nbsp; VPC &nbsp;•&nbsp; RDS &nbsp;•&nbsp; Python &nbsp;•&nbsp; Flask &nbsp;•&nbsp; Nginx
-</p>
+Cloud Infrastructure | Web Hosting | Backend Development | Database Integration
+
+AWS • EC2 • VPC • RDS • Python • Flask • Nginx
 
 ⸻
 
@@ -26,10 +23,6 @@ The project focuses on AWS infrastructure configuration, server administration, 
 2. Architecture Diagram
 
 The following diagram illustrates the application architecture and communication between its components.
-
-<p align="center">
-  <img src="diagrams/architecture.svg" alt="AWS Three-Tier Architecture" width="850"/>
-</p>
 
 ⸻
 
@@ -54,6 +47,8 @@ Private DB Subnet	10.1.3.0/24	ap-southeast-2a
 Private DB Subnet 2	10.1.4.0/24	ap-southeast-2b
 Private Web Subnet	10.1.5.0/24	ap-southeast-2a
 Public Subnet 2	10.1.6.0/24	ap-southeast-2b
+
+Deployment note: The Web EC2 instance is deployed in Public Subnet, and the Application EC2 instance is deployed in Public Subnet 2. The database is hosted in private subnets.
 
 3.3 Compute and Database Resources
 
@@ -157,45 +152,17 @@ The following screenshots document the AWS infrastructure and application deploy
 
 8.1 Application Dashboard
 
-<p align="center">
-  <img src="screenshots/application-dashboard.PNG" alt="Application Dashboard" width="800"/>
-</p>
-
 8.2 VPC Configuration
-
-<p align="center">
-  <img src="screenshots/vpc-configuration.PNG" alt="VPC Configuration" width="800"/>
-</p>
 
 8.3 EC2 Instances
 
-<p align="center">
-  <img src="screenshots/ec2-instances.PNG" alt="EC2 Instances" width="800"/>
-</p>
-
 8.4 RDS Database
-
-<p align="center">
-  <img src="screenshots/rds-database.PNG" alt="RDS Database" width="800"/>
-</p>
 
 8.5 Web Server Security Group
 
-<p align="center">
-  <img src="screenshots/web-security-group.PNG" alt="Web Server Security Group" width="800"/>
-</p>
-
 8.6 Application Server Security Group
 
-<p align="center">
-  <img src="screenshots/app-security-group.PNG" alt="Application Server Security Group" width="800"/>
-</p>
-
 8.7 Application Health Check
-
-<p align="center">
-  <img src="screenshots/application-health-check.PNG" alt="Application Health Check" width="800"/>
-</p>
 
 ⸻
 
@@ -274,15 +241,12 @@ Through this hands-on project, I gained practical experience in:
 
 ⸻
 
-Project Status
+13. Project Status
 
 Core application deployment and integration completed.
 
 Future scope: Load balancing, private application networking, monitoring, and automation.
 
-<p align="center">
-  <strong>Built as a hands-on AWS Cloud Infrastructure project.</strong>
-</p>
-<p align="center">
-  <em>Learning by building. Improving through practice.</em>
-</p>
+                                                Built as a hands-on AWS Cloud Infrastructure project.
+
+                                                  Learning by building. Improving through practice.

@@ -48,7 +48,7 @@ Private DB Subnet 2	10.1.4.0/24	ap-southeast-2b
 Private Web Subnet	10.1.5.0/24	ap-southeast-2a
 Public Subnet 2	10.1.6.0/24	ap-southeast-2b
 
-Deployment note: The Web EC2 instance is deployed in Public Subnet, and the Application EC2 instance is deployed in Public Subnet 2. The database is hosted in private subnets.
+Deployment note: The Web EC2 instance is deployed in Public Subnet, and the Application EC2 instance is deployed in Public Subnet 2. The RDS database is configured as non-publicly accessible.
 
 3.3 Compute and Database Resources
 
@@ -88,12 +88,14 @@ AWS Security Groups were configured to control communication between the applica
 5.1 Security Group Rules
 
 Security Group	Port	Protocol	Purpose
-ALB Security Group	80	TCP	HTTP inbound traffic
+ALB Security Group	80	TCP	Intended HTTP access for a future load balancer
 Web Server Security Group	22	TCP	SSH administration
 Web Server Security Group	80	TCP	HTTP access
 App Server Security Group	22	TCP	SSH administration
 App Server Security Group	5000	TCP	Flask backend communication
 Database Security Group	3306	TCP	MySQL database access
+
+Note: An Application Load Balancer is not currently deployed. It is listed under future enhancements.
 
 5.2 Security Practices
 
@@ -247,6 +249,6 @@ Core application deployment and integration completed.
 
 Future scope: Load balancing, private application networking, monitoring, and automation.
 
-                                                Built as a hands-on AWS Cloud Infrastructure project.
+                                                        Built as a hands-on AWS Cloud Infrastructure project.
 
-                                                  Learning by building. Improving through practice.
+                                                              Learning by building. Improving through practice.

@@ -1,191 +1,212 @@
-☁️ AWS Three-Tier Web Application
-
-Cloud Infrastructure | Web Hosting | Backend Development | Database Integration
-
-AWS • EC2 • VPC • RDS • Python • Flask • Nginx
-
-⸻
-
-1. Project Overview
-
-This project demonstrates the deployment of a three-tier web application using Amazon Web Services (AWS).
-
-The application consists of three main components:
-
-* Web Tier: Hosts the frontend and handles incoming HTTP requests using Nginx.
-* Application Tier: Processes backend requests using Python Flask.
-* Database Tier: Stores application data using Amazon RDS MySQL.
-
-The project focuses on AWS infrastructure configuration, server administration, application deployment, database connectivity, and security.
-
-⸻
-
-2. Architecture Diagram
-
-The following diagram illustrates the application architecture and communication between its components.
-
-⸻
-
-3. AWS Infrastructure Configuration
-
-3.1 AWS Environment
-
-Parameter	Configuration
-Cloud Provider	Amazon Web Services
-AWS Region	Asia Pacific (Sydney)
-Region Code	ap-southeast-2
-VPC Name	Three-Tier-Project-VPC
-VPC CIDR	10.1.0.0/16
-Operating System	Amazon Linux 2023
-
-3.2 VPC Subnet Configuration
-
-Subnet Name	CIDR Block	Availability Zone
-Public Subnet	10.1.1.0/24	ap-southeast-2a
-Private App Subnet	10.1.2.0/24	ap-southeast-2a
-Private DB Subnet	10.1.3.0/24	ap-southeast-2a
-Private DB Subnet 2	10.1.4.0/24	ap-southeast-2b
-Private Web Subnet	10.1.5.0/24	ap-southeast-2a
-Public Subnet 2	10.1.6.0/24	ap-southeast-2b
-
-Deployment note: The Web EC2 instance is deployed in Public Subnet, and the Application EC2 instance is deployed in Public Subnet 2. The RDS database is configured as non-publicly accessible.
-
-3.3 Compute and Database Resources
-
-Resource	Details
-Web Server	Amazon EC2
-Web Server Private IP	10.1.1.156
-Application Server	Amazon EC2
-Application Server Private IP	10.1.6.155
-Database Service	Amazon RDS
-Database Engine	MySQL
-Database Name	threetierdb
-Database Port	3306
-
-⸻
-
-4. Technology Stack
-
-Category	Technology	Purpose
-Cloud Platform	AWS	Cloud infrastructure
-Networking	Amazon VPC	Network configuration
-Compute	Amazon EC2	Virtual server hosting
-Database Service	Amazon RDS	Managed database hosting
-Database	MySQL	Data storage
-Operating System	Amazon Linux 2023	Server operating system
-Web Server	Nginx	Web hosting and reverse proxy
-Programming Language	Python	Backend development
-Framework	Flask	API development
-Frontend	HTML	User interface
-Version Control	Git and GitHub	Source code management
-
-⸻
-
-5. Security Configuration
-
-AWS Security Groups were configured to control communication between the application components.
-
-5.1 Security Group Rules
-
-Security Group	Port	Protocol	Purpose
-ALB Security Group	80	TCP	Intended HTTP access for a future load balancer
-Web Server Security Group	22	TCP	SSH administration
-Web Server Security Group	80	TCP	HTTP access
-App Server Security Group	22	TCP	SSH administration
-App Server Security Group	5000	TCP	Flask backend communication
-Database Security Group	3306	TCP	MySQL database access
-
-Note: An Application Load Balancer is not currently deployed. It is listed under future enhancements.
-
-5.2 Security Practices
-
-* Restricted SSH access to the configured administrator IP.
-* Configured database access through the application server security group.
-* Kept the RDS database non-publicly accessible.
-* Stored database credentials outside the public GitHub repository.
-* Configured security group rules for application communication.
-
-⸻
-
-6. Application Implementation
-
-6.1 Web Tier
-
-* Launched an EC2 instance using Amazon Linux 2023.
-* Installed and configured Nginx.
-* Created the frontend dashboard using HTML.
-* Configured Nginx as a reverse proxy.
-* Forwarded backend requests to the Flask application.
-
-6.2 Application Tier
-
-* Launched a separate EC2 instance.
-* Developed the backend application using Python Flask.
-* Implemented API endpoints.
-* Configured connectivity with the MySQL database.
-* Created a systemd service to manage the Flask application.
-* Verified automatic service recovery after process failure.
-
-6.3 Database Tier
-
-* Created an Amazon RDS MySQL instance.
-* Configured a DB subnet group.
-* Created the threetierdb database.
-* Configured database connectivity through security groups.
-* Kept the database inaccessible from the public internet.
-
-⸻
-
-7. Backend API Endpoints
-
-The Flask backend provides the following endpoints:
-
-HTTP Method	Endpoint	Description
-GET	/	Application dashboard
-GET	/health	Application health check
-GET	/users	Retrieve user records
-POST	/users	Register a user
-
-⸻
-
-8. Project Screenshots
-
-The following screenshots document the AWS infrastructure and application deployment.
-
-8.1 Application Dashboard
-
-8.2 VPC Configuration
-
-8.3 EC2 Instances
-
-8.4 RDS Database
-
-8.5 Web Server Security Group
-
-8.6 Application Server Security Group
-
-8.7 Application Health Check
-
-⸻
-
-9. Testing and Validation
-
-Test Case	Validation
-Web dashboard accessibility	Verified
-Backend health endpoint	Verified
-Nginx reverse proxy	Verified
-Flask application service	Verified
-Automatic service recovery	Verified
-Valid email validation	Verified
-Invalid email validation	Verified
-Database connectivity	Tested
-
-⸻
-
-10. Repository Structure
-
-The project files are organized as follows:
-
+<h1 align="center">☁️ AWS Three-Tier Web Application</h1>
+<p align="center">
+  <strong>Cloud Infrastructure | Web Hosting | Backend Development | Database Integration</strong>
+</p>
+<p align="center">
+  AWS &nbsp;•&nbsp; EC2 &nbsp;•&nbsp; VPC &nbsp;•&nbsp; RDS &nbsp;•&nbsp; Python &nbsp;•&nbsp; Flask &nbsp;•&nbsp; Nginx
+</p>
+<hr>
+<h2>1. Project Overview</h2>
+<p>This project demonstrates the deployment of a three-tier web application using Amazon Web Services (AWS).</p>
+<p>The application consists of three main components:</p>
+<ul>
+  <li><strong>Web Tier:</strong> Hosts the frontend and handles incoming HTTP requests using Nginx.</li>
+  <li><strong>Application Tier:</strong> Processes backend requests using Python Flask.</li>
+  <li><strong>Database Tier:</strong> Stores application data using Amazon RDS MySQL.</li>
+</ul>
+<p>The project focuses on AWS infrastructure configuration, server administration, application deployment, database connectivity, and security.</p>
+<hr>
+<h2>2. Architecture Diagram</h2>
+<p>The following diagram illustrates the application architecture and communication between its components.</p>
+<p align="center">
+  <img src="diagrams/architecture.svg" alt="AWS Three-Tier Architecture" width="850">
+</p>
+<hr>
+<h2>3. AWS Infrastructure Configuration</h2>
+<h3>3.1 AWS Environment</h3>
+<table>
+  <thead>
+    <tr><th>Parameter</th><th>Configuration</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cloud Provider</td><td>Amazon Web Services</td></tr>
+    <tr><td>AWS Region</td><td>Asia Pacific (Sydney)</td></tr>
+    <tr><td>Region Code</td><td><code>ap-southeast-2</code></td></tr>
+    <tr><td>VPC Name</td><td>Three-Tier-Project-VPC</td></tr>
+    <tr><td>VPC CIDR</td><td><code>10.1.0.0/16</code></td></tr>
+    <tr><td>Operating System</td><td>Amazon Linux 2023</td></tr>
+  </tbody>
+</table>
+<h3>3.2 VPC Subnet Configuration</h3>
+<table>
+  <thead>
+    <tr><th>Subnet Name</th><th>CIDR Block</th><th>Availability Zone</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Public Subnet</td><td><code>10.1.1.0/24</code></td><td>ap-southeast-2a</td></tr>
+    <tr><td>Private App Subnet</td><td><code>10.1.2.0/24</code></td><td>ap-southeast-2a</td></tr>
+    <tr><td>Private DB Subnet</td><td><code>10.1.3.0/24</code></td><td>ap-southeast-2a</td></tr>
+    <tr><td>Private DB Subnet 2</td><td><code>10.1.4.0/24</code></td><td>ap-southeast-2b</td></tr>
+    <tr><td>Private Web Subnet</td><td><code>10.1.5.0/24</code></td><td>ap-southeast-2a</td></tr>
+    <tr><td>Public Subnet 2</td><td><code>10.1.6.0/24</code></td><td>ap-southeast-2b</td></tr>
+  </tbody>
+</table>
+<p><strong>Deployment note:</strong> The Web EC2 instance is deployed in Public Subnet, and the Application EC2 instance is deployed in Public Subnet 2. The RDS database is configured as non-publicly accessible.</p>
+<h3>3.3 Compute and Database Resources</h3>
+<table>
+  <thead>
+    <tr><th>Resource</th><th>Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Web Server</td><td>Amazon EC2</td></tr>
+    <tr><td>Web Server Private IP</td><td><code>10.1.1.156</code></td></tr>
+    <tr><td>Application Server</td><td>Amazon EC2</td></tr>
+    <tr><td>Application Server Private IP</td><td><code>10.1.6.155</code></td></tr>
+    <tr><td>Database Service</td><td>Amazon RDS</td></tr>
+    <tr><td>Database Engine</td><td>MySQL</td></tr>
+    <tr><td>Database Name</td><td><code>threetierdb</code></td></tr>
+    <tr><td>Database Port</td><td><code>3306</code></td></tr>
+  </tbody>
+</table>
+<hr>
+<h2>4. Technology Stack</h2>
+<table>
+  <thead>
+    <tr><th>Category</th><th>Technology</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cloud Platform</td><td>AWS</td><td>Cloud infrastructure</td></tr>
+    <tr><td>Networking</td><td>Amazon VPC</td><td>Network configuration</td></tr>
+    <tr><td>Compute</td><td>Amazon EC2</td><td>Virtual server hosting</td></tr>
+    <tr><td>Database Service</td><td>Amazon RDS</td><td>Managed database hosting</td></tr>
+    <tr><td>Database</td><td>MySQL</td><td>Data storage</td></tr>
+    <tr><td>Operating System</td><td>Amazon Linux 2023</td><td>Server operating system</td></tr>
+    <tr><td>Web Server</td><td>Nginx</td><td>Web hosting and reverse proxy</td></tr>
+    <tr><td>Programming Language</td><td>Python</td><td>Backend development</td></tr>
+    <tr><td>Framework</td><td>Flask</td><td>API development</td></tr>
+    <tr><td>Frontend</td><td>HTML</td><td>User interface</td></tr>
+    <tr><td>Version Control</td><td>Git and GitHub</td><td>Source code management</td></tr>
+  </tbody>
+</table>
+<hr>
+<h2>5. Security Configuration</h2>
+<p>AWS Security Groups were configured to control communication between the application components.</p>
+<h3>5.1 Security Group Rules</h3>
+<table>
+  <thead>
+    <tr><th>Security Group</th><th>Port</th><th>Protocol</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>ALB Security Group</td><td>80</td><td>TCP</td><td>Intended HTTP access for a future load balancer</td></tr>
+    <tr><td>Web Server Security Group</td><td>22</td><td>TCP</td><td>SSH administration</td></tr>
+    <tr><td>Web Server Security Group</td><td>80</td><td>TCP</td><td>HTTP access</td></tr>
+    <tr><td>App Server Security Group</td><td>22</td><td>TCP</td><td>SSH administration</td></tr>
+    <tr><td>App Server Security Group</td><td>5000</td><td>TCP</td><td>Flask backend communication</td></tr>
+    <tr><td>Database Security Group</td><td>3306</td><td>TCP</td><td>MySQL database access</td></tr>
+  </tbody>
+</table>
+<p><em>Note: An Application Load Balancer is not currently deployed. It is planned as a future enhancement.</em></p>
+<h3>5.2 Security Practices</h3>
+<ul>
+  <li>Restricted SSH access to the configured administrator IP.</li>
+  <li>Configured database access through the application server security group.</li>
+  <li>Kept the RDS database non-publicly accessible.</li>
+  <li>Stored database credentials outside the public GitHub repository.</li>
+  <li>Configured security group rules for application communication.</li>
+</ul>
+<hr>
+<h2>6. Application Implementation</h2>
+<h3>6.1 Web Tier</h3>
+<ul>
+  <li>Launched an EC2 instance using Amazon Linux 2023.</li>
+  <li>Installed and configured Nginx.</li>
+  <li>Created the frontend dashboard using HTML.</li>
+  <li>Configured Nginx as a reverse proxy.</li>
+  <li>Forwarded backend requests to the Flask application.</li>
+</ul>
+<h3>6.2 Application Tier</h3>
+<ul>
+  <li>Launched a separate EC2 instance.</li>
+  <li>Developed the backend application using Python Flask.</li>
+  <li>Implemented API endpoints.</li>
+  <li>Configured connectivity with the MySQL database.</li>
+  <li>Created a systemd service to manage the Flask application.</li>
+  <li>Verified automatic service recovery after process failure.</li>
+</ul>
+<h3>6.3 Database Tier</h3>
+<ul>
+  <li>Created an Amazon RDS MySQL instance.</li>
+  <li>Configured a DB subnet group.</li>
+  <li>Created the <code>threetierdb</code> database.</li>
+  <li>Configured database connectivity through security groups.</li>
+  <li>Kept the database inaccessible from the public internet.</li>
+</ul>
+<hr>
+<h2>7. Backend API Endpoints</h2>
+<p>The Flask backend provides the following endpoints:</p>
+<table>
+  <thead>
+    <tr><th>HTTP Method</th><th>Endpoint</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GET</td><td><code>/</code></td><td>Application dashboard</td></tr>
+    <tr><td>GET</td><td><code>/health</code></td><td>Application health check</td></tr>
+    <tr><td>GET</td><td><code>/users</code></td><td>Retrieve user records</td></tr>
+    <tr><td>POST</td><td><code>/users</code></td><td>Register a user</td></tr>
+  </tbody>
+</table>
+<hr>
+<h2>8. Project Screenshots</h2>
+<p>The following screenshots document the AWS infrastructure and application deployment.</p>
+<h3>8.1 Application Dashboard</h3>
+<p align="center">
+  <img src="screenshots/application-dashboard.PNG" alt="Application Dashboard" width="800">
+</p>
+<h3>8.2 VPC Configuration</h3>
+<p align="center">
+  <img src="screenshots/vpc-configuration.PNG" alt="VPC Configuration" width="800">
+</p>
+<h3>8.3 EC2 Instances</h3>
+<p align="center">
+  <img src="screenshots/ec2-instances.PNG" alt="EC2 Instances" width="800">
+</p>
+<h3>8.4 RDS Database</h3>
+<p align="center">
+  <img src="screenshots/rds-database.PNG" alt="RDS Database" width="800">
+</p>
+<h3>8.5 Web Server Security Group</h3>
+<p align="center">
+  <img src="screenshots/web-security-group.PNG" alt="Web Server Security Group" width="800">
+</p>
+<h3>8.6 Application Server Security Group</h3>
+<p align="center">
+  <img src="screenshots/app-security-group.PNG" alt="Application Server Security Group" width="800">
+</p>
+<h3>8.7 Application Health Check</h3>
+<p align="center">
+  <img src="screenshots/application-health-check.PNG" alt="Application Health Check" width="800">
+</p>
+<hr>
+<h2>9. Testing and Validation</h2>
+<table>
+  <thead>
+    <tr><th>Test Case</th><th>Validation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Web dashboard accessibility</td><td>Verified</td></tr>
+    <tr><td>Backend health endpoint</td><td>Verified</td></tr>
+    <tr><td>Nginx reverse proxy</td><td>Verified</td></tr>
+    <tr><td>Flask application service</td><td>Verified</td></tr>
+    <tr><td>Automatic service recovery</td><td>Verified</td></tr>
+    <tr><td>Valid email validation</td><td>Verified</td></tr>
+    <tr><td>Invalid email validation</td><td>Verified</td></tr>
+    <tr><td>Database connectivity</td><td>Tested</td></tr>
+  </tbody>
+</table>
+<hr>
+<h2>10. Repository Structure</h2>
+<p>The project files are organized as follows:</p>
+<pre>
 aws-three-tier-web-application/
 │
 ├── backend/
@@ -213,42 +234,37 @@ aws-three-tier-web-application/
 │   └── application-health-check.PNG
 │
 └── README.md
-
-⸻
-
-11. Future Enhancements
-
-* Configure an Application Load Balancer.
-* Move the application server into a private subnet.
-* Configure controlled outbound internet access.
-* Implement Auto Scaling.
-* Integrate Amazon CloudWatch monitoring.
-* Configure HTTPS using SSL/TLS.
-* Explore automated deployment.
-
-⸻
-
-12. Key Learning Outcomes
-
-Through this hands-on project, I gained practical experience in:
-
-* AWS cloud infrastructure deployment.
-* VPC and subnet configuration.
-* EC2 provisioning and Linux administration.
-* Nginx configuration and reverse proxy implementation.
-* Python Flask backend development.
-* Amazon RDS and MySQL integration.
-* AWS Security Group configuration.
-* Application testing and troubleshooting.
-
-⸻
-
-13. Project Status
-
-Core application deployment and integration completed.
-
-Future scope: Load balancing, private application networking, monitoring, and automation.
-
-                                                        Built as a hands-on AWS Cloud Infrastructure project.
-
-                                                              Learning by building. Improving through practice.
+</pre>
+<hr>
+<h2>11. Future Enhancements</h2>
+<ul>
+  <li>Configure an Application Load Balancer.</li>
+  <li>Move the application server into a private subnet.</li>
+  <li>Configure controlled outbound internet access.</li>
+  <li>Implement Auto Scaling.</li>
+  <li>Integrate Amazon CloudWatch monitoring.</li>
+  <li>Configure HTTPS using SSL/TLS.</li>
+  <li>Explore automated deployment.</li>
+</ul>
+<hr>
+<h2>12. Key Learning Outcomes</h2>
+<p>Through this hands-on project, I gained practical experience in:</p>
+<ul>
+  <li>AWS cloud infrastructure deployment.</li>
+  <li>VPC and subnet configuration.</li>
+  <li>EC2 provisioning and Linux administration.</li>
+  <li>Nginx configuration and reverse proxy implementation.</li>
+  <li>Python Flask backend development.</li>
+  <li>Amazon RDS and MySQL integration.</li>
+  <li>AWS Security Group configuration.</li>
+  <li>Application testing and troubleshooting.</li>
+</ul>
+<hr>
+<h2>13. Project Status</h2>
+<p><strong>Core application deployment and integration completed.</strong></p>
+<p><strong>Future scope:</strong> Load balancing, private application networking, monitoring, and automation.</p>
+<p align="center">
+  <strong>Built as a hands-on AWS Cloud Infrastructure project.</strong>
+  <br>
+  <em>Learning by building. Improving through practice.</em>
+</p>

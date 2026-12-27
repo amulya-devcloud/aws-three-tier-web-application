@@ -1,0 +1,51 @@
+flowchart TB
+
+    U["User / Web Browser"]
+
+    IGW["Internet Gateway"]
+
+    subgraph VPC["AWS VPC — 10.1.0.0/16 | ap-southeast-2"]
+
+        subgraph PUBLIC["Public Subnets"]
+
+            WEB["Web Tier — EC2<br/>10.1.1.156<br/>Amazon Linux 2023<br/>Nginx"]
+
+            APP["Application Tier — EC2<br/>10.1.6.155<br/>Amazon Linux 2023<br/>Python Flask API :5000"]
+
+        end
+
+        subgraph PRIVATE["Private Database Subnets"]
+
+            DB1["DB Subnet<br/>10.1.3.0/24"]
+
+            DB2["DB Subnet<br/>10.1.4.0/24"]
+
+            RDS[("Amazon RDS<br/>MySQL<br/>threetierdb")]
+
+            DB1 --- RDS
+
+            DB2 --- RDS
+
+        end
+
+    end
+
+    U -->|"HTTP :80"| IGW
+
+    IGW --> WEB
+
+    WEB -->|"Nginx reverse proxy<br/>HTTP :5000"| APP
+
+    APP -->|"MySQL :3306"| RDS
+
+    SG1["Web Security Group"]
+
+    SG2["App Security Group"]
+
+    SG3["Database Security Group"]
+
+    WEB -.-> SG1
+
+    APP -.-> SG2
+
+    RDS -.-> SG3
